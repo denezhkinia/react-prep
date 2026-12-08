@@ -31,6 +31,7 @@
 - `pnpm check` — lint + typecheck + тесты, запускай после любых изменений
 - `pnpm build` — сборка
 - `pnpm lint:tasks` — линтер по решениям задач (по умолчанию задачи не линтятся, чтобы он не подсказывал ответы)
+- `pnpm theory 01` — запустить задачу по теории (отдельный конфиг `vitest.theory.config.mts`; `pnpm check` их не запускает, чтобы не раскрывать ответы)
 - `pnpm dlx shadcn@latest add <component>` — добавить компонент shadcn/ui (ляжет в `src/shared/ui` по `components.json`)
 
 Правила для кода песочницы в `src/`:
@@ -76,7 +77,7 @@ tasks/                     # задачи «почини код», alias @tasks/
     Playground.jsx         # обвязка: смена пропсов, монтирование/размонтирование
     ANSWER.md              # мои найденные проблемы
     REVIEW.md              # твой разбор (после моего решения)
-theory/                    # задачи «предскажи порядок console.log» и т.п.
+theory/                    # задачи по теории: «предскажи порядок console.log» и т.п. (pnpm theory NN)
 PROGRESS.md
 ```
 
@@ -169,6 +170,8 @@ function ProductSearch({ category }) {
 4. **Жизненный цикл компонентов:** mount, update, unmount; соответствие классовых методов хукам; StrictMode и двойной mount в dev.
 5. **useEffect vs useLayoutEffect:** когда срабатывают относительно отрисовки (paint), когда нужен layout-эффект (измерение DOM, без мерцания), предупреждение при SSR, cleanup.
 6. **Порядок выполнения:** render → commit → присвоение `ref.current` → `useLayoutEffect` → paint → `useEffect`. Порядок эффектов у родителя и детей, порядок cleanup при обновлении и размонтировании. Задачи формата «предскажи порядок `console.log`» с вложенными компонентами, `useRef`, `useEffect`, `useLayoutEffect`.
+
+Задачи по теории лежат в `theory/NN-name/`: `README.md` (условие и вопросы), код сценария, `run.test.jsx` (печатает реальный лог), `PREDICTION.md` (мой прогноз до запуска), `REVIEW.md` (твой разбор). ⏳ `theory/01-effects-order` — порядок render, ref, `useLayoutEffect`, `useEffect` и cleanup, плюс StrictMode. Не показывай мне реальный лог и ответы, пока я не заполню `PREDICTION.md`.
 
 Уже разобрано: размонтирование и cleanup (что чистить, cleanup перед повторным запуском эффекта, StrictMode). Проверь закрепление одним-двумя вопросами.
 

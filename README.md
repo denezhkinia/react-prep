@@ -13,5 +13,5 @@ pnpm deadcode       # Skylos; установка: pipx install skylos
 
 - `/catalog` и `src/` — приложение на Feature-Sliced Design поверх [DummyJSON](https://dummyjson.com); задачи нового формата — баги в его слоях (условия в `tasks/NN-name/README.md`)
 - `tasks/01–03` — архив задач старого формата (один файл)
-- `theory/` — задачи по теории React
+- `theory/` — задачи по теории React: сначала прогноз в `PREDICTION.md`, потом `pnpm theory 01`
 - `CLAUDE.md` — инструкции для Claude Code, `PROGRESS.md` — прогресс

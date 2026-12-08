@@ -15,12 +15,12 @@
 |---|---|
 | Размонтирование и cleanup | объяснено, нужен контрольный вопрос |
 | Архитектура: FSD, server-first, состояние | объяснено в общих чертах |
-| Reconciliation | — |
-| React Fiber | — |
+| Reconciliation | обсуждено голосом: Virtual DOM vs Shadow DOM, сравниваются два виртуальных дерева, эвристики type и key |
+| React Fiber | обсуждено голосом: зачем Fiber, фазы render/commit, почему render должен быть чистым |
 | Хуки | — |
 | Жизненный цикл | — |
-| useEffect vs useLayoutEffect | — |
-| Порядок выполнения useRef / эффектов | — |
+| useEffect vs useLayoutEffect | ⏳ задача `theory/01-effects-order` |
+| Порядок выполнения useRef / эффектов | ⏳ задача `theory/01-effects-order` |
 
 ## Слабые места
 
@@ -38,3 +38,4 @@
 - 2026-12-08: задача 02 доработана: SSR, `r.ok`, cleanup исправлены; добавлены тесты (7 падают на Broken). Открыт вопрос про `filter` в рендере vs `useMemo`.
 - 2026-12-08: добавлены Tailwind CSS v4 и shadcn/ui; создана задача 03 OrderFeed для самостоятельного решения.
 - 2026-12-08: формат задач перестроен под FSD и DummyJSON; создана задача 04 (каталог, баги по слоям src/), тег `task-04-start`. Задачи 01–03 — архив.
+- 2026-12-08: добавлена теория 01 — порядок render/ref/useLayoutEffect/useEffect (`pnpm theory 01`).

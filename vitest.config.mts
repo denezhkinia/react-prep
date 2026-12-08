@@ -16,6 +16,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./vitest.setup.ts"],
     include: ["**/*.test.{ts,tsx,js,jsx}"],
-    exclude: ["node_modules", ".next"],
+    // theory/ запускается отдельно (pnpm theory), чтобы pnpm check не раскрывал ответы.
+    exclude: ["node_modules", ".next", "theory/**"],
   },
 });
