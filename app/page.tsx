@@ -4,6 +4,7 @@ const TASKS = [
   { href: "/tasks/01", title: "01 — UserList", note: "уровень 1 ✅" },
   { href: "/tasks/02", title: "02 — ProductSearch", note: "уровень 2 ✅" },
   { href: "/tasks/03", title: "03 — OrderFeed", note: "уровень 2, shadcn/ui + Tailwind" },
+  { href: "/catalog", title: "04 — Каталог на FSD", note: "DummyJSON, баги по слоям src/ — новый формат" },
 ];
 
 export default function Home() {

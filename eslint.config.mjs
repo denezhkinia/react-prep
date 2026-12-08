@@ -15,6 +15,14 @@ const eslintConfig = defineConfig([
     // Задачи «почини код» не линтим по умолчанию, чтобы линтер не подсказывал ответы.
     // После решения: pnpm lint:tasks
     "tasks/**",
+    // Задача 04 (каталог на FSD) — код с багами лежит прямо в слоях src/.
+    // Пока задача не решена, не линтим его. После решения: pnpm lint:tasks,
+    // а когда задача закрыта — уберите эти строки.
+    "src/entities/**",
+    "src/features/**",
+    "src/widgets/**",
+    "src/shared/api/**",
+    "src/shared/lib/use-debounced-value.ts",
   ]),
 ]);
 

@@ -12,7 +12,7 @@
     "test:run": "vitest run",
     "deadcode": "skylos . --exclude-folder tasks",
     "check": "pnpm lint && pnpm typecheck && pnpm test:run",
-    "lint:tasks": "eslint --no-ignore \"tasks/**/Solution.jsx\""
+    "lint:tasks": "eslint --no-ignore \"tasks/**/Solution.jsx\" src"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

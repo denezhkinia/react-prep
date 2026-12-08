@@ -11,7 +11,7 @@ pnpm check          # lint + typecheck + тесты
 pnpm deadcode       # Skylos; установка: pipx install skylos
 ```
 
-- `tasks/` — задачи «почини код» (условие в README каждой задачи)
+- `/catalog` и `src/` — приложение на Feature-Sliced Design поверх [DummyJSON](https://dummyjson.com); задачи нового формата — баги в его слоях (условия в `tasks/NN-name/README.md`)
+- `tasks/01–03` — архив задач старого формата (один файл)
 - `theory/` — задачи по теории React
-- `src/` — песочница: to-do на Feature-Sliced Design
 - `CLAUDE.md` — инструкции для Claude Code, `PROGRESS.md` — прогресс
