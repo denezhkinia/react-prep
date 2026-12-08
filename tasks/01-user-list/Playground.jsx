@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/shared/ui/button";
 import Broken from "./Broken";
 import Solution from "./Solution";
 
@@ -11,19 +12,19 @@ export default function Playground() {
   const UserList = variant === "broken" ? Broken : Solution;
 
   return (
-    <main>
-      <h1>01 — UserList</h1>
-      <p>
-        <button onClick={() => setVariant(v => (v === "broken" ? "solution" : "broken"))}>
+    <main className="space-y-4">
+      <h1 className="text-2xl font-semibold">01 — UserList</h1>
+      <div className="flex flex-wrap gap-2">
+        <Button variant="outline" size="sm" onClick={() => setVariant(v => (v === "broken" ? "solution" : "broken"))}>
           Сейчас: {variant}
-        </button>
-        <button onClick={() => setTeamId("1")}>Команда 1</button>
-        <button onClick={() => setTeamId("2")}>Команда 2</button>
-        <button onClick={() => setMounted(m => !m)}>
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => setTeamId("1")}>Команда 1</Button>
+        <Button variant="outline" size="sm" onClick={() => setTeamId("2")}>Команда 2</Button>
+        <Button variant="outline" size="sm" onClick={() => setMounted(m => !m)}>
           {mounted ? "Размонтировать" : "Смонтировать"}
-        </button>
-      </p>
-      <p>teamId: {teamId}</p>
+        </Button>
+      </div>
+      <p className="text-sm text-muted-foreground">teamId: {teamId}</p>
       {mounted && <UserList key={variant} teamId={teamId} />}
     </main>
   );

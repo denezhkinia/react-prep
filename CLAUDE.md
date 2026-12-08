@@ -13,6 +13,8 @@
 |---|---|
 | Язык | TypeScript (strict) |
 | UI | React 19, Next.js 16 (App Router) |
+| Стили | Tailwind CSS v4 (`app/globals.css`, без tailwind.config) |
+| UI-кит | shadcn/ui (Radix) — компоненты в `src/shared/ui`, `cn()` в `src/shared/lib/utils.ts` |
 | Пакетный менеджер | **pnpm** — не используй npm/yarn |
 | Линтер | ESLint (flat config, `eslint-config-next`) |
 | Мёртвый код | Skylos (Python CLI: `pipx install skylos`) |
@@ -29,8 +31,12 @@
 - `pnpm check` — lint + typecheck + тесты, запускай после любых изменений
 - `pnpm build` — сборка
 - `pnpm lint:tasks` — линтер по решениям задач (по умолчанию задачи не линтятся, чтобы он не подсказывал ответы)
+- `pnpm dlx shadcn@latest add <component>` — добавить компонент shadcn/ui (ляжет в `src/shared/ui` по `components.json`)
 
 Правила для кода песочницы в `src/`:
+
+- UI собираем из компонентов shadcn/ui (`@/shared/ui/*`) и Tailwind-классов. Своих CSS-файлов не заводим, классы объединяем через `cn()`.
+- Tailwind-классы пишем целиком, без сборки строк вида `bg-${color}-500`: такие классы Tailwind не видит.
 
 - Данные из API валидируются Zod-схемой в `entities/*/api`, тип выводится через `z.infer`.
 - Стейт фичи — Zustand-стор в `features/*/model` или `entities/*/model`; селекторы, а не весь стор целиком.
@@ -89,7 +95,8 @@ PROGRESS.md
 1. **Уровень 1: стейт, ключи, эффекты.** ✅ Пройдена задача `UserList`.
    Нашёл 2 из 6: `setInterval` без cleanup и `key={index}`.
    Пропустил: устаревшее замыкание `count`, отсутствие `teamId` в deps, race condition при fetch, мутацию стейта в `sort` (тот же референс → нет ререндера), отсутствие обработки ошибок.
-2. **Уровень 2: задача `ProductSearch`.** ⏳ В процессе, лежит в `tasks/02-product-search/`, код также ниже.
+2. **Уровень 2: задача `ProductSearch`.** ✅ 12 из 13 с первой попытки, доработана, тесты есть.
+2b. **Уровень 2+: задача `OrderFeed`** (`tasks/03-order-feed/`, shadcn/ui + Tailwind). ⏳ Решаю полностью самостоятельно — никаких подсказок, пока не попрошу разбор. Около 15 проблем, включая ловушки shadcn/ui и Tailwind. Не подсказывай и не перечисляй их, пока я не попрошу разбор.
 3. **Уровень 3:** контекст, перерисовывающий всё дерево, `useMemo`/`useCallback`/`React.memo` (и когда они не нужны, с учётом React Compiler), вынос логики в кастомный хук, декомпозиция, типизация.
 4. **Next.js-специфика:** `window` при SSR, hydration mismatch, граница `"use client"`, Server vs Client Components, где делать fetch.
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/shared/ui/button";
 import Solution from "./Solution";
 
 export default function Playground() {
@@ -8,16 +9,16 @@ export default function Playground() {
   const [mounted, setMounted] = useState(true);
 
   return (
-    <main>
-      <h1>02 — ProductSearch</h1>
-      <p>
-        <button onClick={() => setCategory("phones")}>phones</button>
-        <button onClick={() => setCategory("laptops")}>laptops</button>
-        <button onClick={() => setMounted(m => !m)}>
+    <main className="space-y-4">
+      <h1 className="text-2xl font-semibold">02 — ProductSearch</h1>
+      <div className="flex flex-wrap gap-2">
+        <Button variant="outline" size="sm" onClick={() => setCategory("phones")}>phones</Button>
+        <Button variant="outline" size="sm" onClick={() => setCategory("laptops")}>laptops</Button>
+        <Button variant="outline" size="sm" onClick={() => setMounted(m => !m)}>
           {mounted ? "Размонтировать" : "Смонтировать"}
-        </button>
-      </p>
-      <p>category: {category}</p>
+        </Button>
+      </div>
+      <p className="text-sm text-muted-foreground">category: {category}</p>
       {mounted && <Solution category={category} />}
     </main>
   );

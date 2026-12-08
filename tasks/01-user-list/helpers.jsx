@@ -7,9 +7,13 @@ import { useState } from "react";
 export function UserCard({ user, onSelect }) {
   const [note, setNote] = useState("");
   return (
-    <div className="card" onClick={() => onSelect?.(user)}>
+    <div
+      className="card my-2 flex items-center gap-3 rounded-lg border p-3"
+      onClick={() => onSelect?.(user)}
+    >
       <b>{user.name}</b>{" "}
       <input
+        className="rounded-md border px-2 py-1 text-sm"
         placeholder="заметка"
         value={note}
         onChange={e => setNote(e.target.value)}

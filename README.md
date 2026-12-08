@@ -2,7 +2,7 @@
 
 Подготовка к собеседованию на позицию Team Lead React Frontend.
 
-**Стек:** TypeScript, React 19, Next.js 16, pnpm, ESLint, Skylos, Zod, Zustand, Node.js 22+, Vitest.
+**Стек:** TypeScript, React 19, Next.js 16, Tailwind CSS v4, shadcn/ui, pnpm, ESLint, Skylos, Zod, Zustand, Node.js 22+, Vitest.
 
 ```bash
 pnpm install

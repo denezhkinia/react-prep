@@ -13,7 +13,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru">
-      <body>{children}</body>
+      <body className="mx-auto max-w-3xl p-6 font-sans antialiased">{children}</body>
     </html>
   );
 }
